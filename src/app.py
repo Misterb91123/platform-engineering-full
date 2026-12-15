@@ -11,7 +11,8 @@ app = Flask(__name__)
 def details(): 
     return jsonify({
         'time': today_date,
-        'hostname': host_name
+        'hostname': host_name,
+        'message': 'You are doing great, human!'
     })
 
 @app.route('/api/v1/health')
