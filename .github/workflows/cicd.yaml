@@ -36,8 +36,9 @@ jobs:
      - name: Install ArgoCD
        shell: bash
        run: |
-         wget https://github.com/argoproj/argo-cd/releases/latest/download/argocd-linux-amd64
-         sudo install argocd-linux-amd64 /usr/local/bin/argocd
+         curl -ksSL -o argocd https://github.com/argoproj/argo-cd/releases/latest/download/argocd-linux-amd64
+         chmod +x argocd 
+         sudo mv ./argocd /usr/local/bin/argocd
 
      - name: Argocd Sync
        shell: bash
