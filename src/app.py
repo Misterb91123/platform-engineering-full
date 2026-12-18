@@ -12,7 +12,7 @@ def details():
     return jsonify({
         'time': today_date,
         'hostname': host_name,
-        'message': 'You are doing great, Mr. You have come a long way '
+        'message': 'You are doing great, Mr. You have come a long way!! '
     })
 
 @app.route('/api/v1/health')
