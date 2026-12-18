@@ -2,7 +2,7 @@ replicaCount: 1
 image:
   repository: anebinda70708/python-platform-app
   pullPolicy: IfNotPresent
-  tag: ce09be
+  tag: 9c2144
 imagePullSecrets: []
 nameOverride: ""
 fullnameOverride: ""
