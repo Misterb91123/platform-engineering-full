@@ -14,6 +14,7 @@ jobs:
 
       - uses: docker/setup-qemu-action@v3
       - uses: docker/setup-buildx-action@v3
+      - uses: actions/checkout@v4
 
       - name: Shorten Commit ID
         shell: bash
@@ -27,9 +28,10 @@ jobs:
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Build and push
-        uses: docker/build-push-action@v7
+        uses: docker/build-push-action@v6
         with:
-          context: ../../Dockerfile
+          context: .
+          file: ./Dockerfile
           platforms: linux/amd64,linux/arm64
           push: true
           tags: anebinda70708/python-platform-app:${{ env.COMMIT_ID }}
