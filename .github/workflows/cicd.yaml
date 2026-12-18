@@ -12,6 +12,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
 
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+
       - name: Shorten Commit ID
         shell: bash
         run: |
@@ -26,6 +29,8 @@ jobs:
       - name: Build and push
         uses: docker/build-push-action@v7
         with:
+          context: .
+          platforms: linux/amd64,linux/arm64
           push: true
           tags: anebinda70708/python-platform-app:${{ env.COMMIT_ID }}
     outputs:
